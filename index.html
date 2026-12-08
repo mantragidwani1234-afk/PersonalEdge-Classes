@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PersonalEdge Classes | Concept-First Coaching for IPMAT, CUET &amp; Class 11–12</title>
+  <meta name="description" content="PersonalEdge Classes offers small-batch mentoring for IPMAT Quants, CUET, and Class 11–12 Commerce &amp; Mathematics. Book a free demo class today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F0E9;
+      --navy: #16243E;
+      --navy-soft: #2B3D5B;
+      --muted: #5A6475;
+      --accent: #C25934;
+      --accent-dark: #A44625;
+      --accent-soft: #F9ECE7;
+      --border: #E5E0D5;
+      --success-bg: #EDF6F0;
+      --success-border: #A8D5B8;
+      --success-text: #1E5A35;
+      --error-text: #B42318;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(22, 36, 62, 0.05);
+      --shadow-md: 0 12px 32px rgba(22, 36, 62, 0.08);
+      --shadow-lg: 0 22px 54px rgba(22, 36, 62, 0.16);
+      --max-w: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, .wordmark {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-alt {
+      background-color: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-subtle {
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 10px 15px;
+      font-size: 0.88rem;
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost {
+      background-color: var(--bg);
+      color: var(--navy-soft);
+      border-color: var(--border);
+      padding: 10px 15px;
+      font-size: 0.88rem;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background-color: var(--surface);
+    }
+
+    /* Dismissible Announcement Bar */
+    .announcement-bar {
+      background-color: var(--navy);
+      color: #EEF2F7;
+      font-size: 0.86rem;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .announcement-bar.is-dismissed {
+      display: none;
+    }
+
+    .announcement-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .announcement-text {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .announcement-pill {
+      background-color: rgba(194, 89, 52, 0.25);
+      color: #F8C4B2;
+      border: 1px solid rgba(232, 134, 99, 0.45);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .announcement-text a {
+      color: #F8C4B2;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .announcement-close {
+      background: transparent;
+      border: none;
+      color: #B6C2D6;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .announcement-close:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Header & Scroll Progress Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 3px;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .wordmark {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: var(--navy-soft);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--accent);
+    }
+
+    .nav-links a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      padding: 9px 16px !important;
+      font-size: 0.88rem !important;
+      color: #FFFFFF !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 74px 0 0 0;
+      background-color: var(--bg);
+      z-index: 99;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.is-open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-size: 1.06rem;
+      font-weight: 600;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .mobile-drawer .btn-primary {
+      margin-top: 12px;
+      border-bottom: none;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    /* Hero with Dot-Grid Texture */
+    .hero {
+      padding: 74px 0 86px;
+      background-image: radial-gradient(rgba(22, 36, 62, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.3vw, 3.35rem);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card-badge {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.42rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card > p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .batch-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .batch-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .batch-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .batch-item strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .batch-item span {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .batch-tag {
+      white-space: nowrap;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--navy);
+      background-color: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(1.85rem, 3vw, 2.38rem);
+      margin-bottom: 18px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    /* Interactive 3-Step Batch Matcher */
+    .matcher-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 40px;
+    }
+
+    .matcher-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .matcher-top h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .matcher-top p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .matcher-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .matcher-reset:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .matcher-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .matcher-step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .matcher-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .matcher-pill {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--navy-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .matcher-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .matcher-pill.is-selected {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .matcher-result {
+      display: none;
+      margin-top: 22px;
+      padding: 20px 22px;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(194, 89, 52, 0.25);
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .matcher-result.is-visible {
+      display: flex;
+    }
+
+    .matcher-result-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .matcher-result h4 {
+      font-size: 1.22rem;
+      margin-bottom: 4px;
+    }
+
+    .matcher-result p {
+      font-size: 0.9rem;
+      color: var(--navy-soft);
+      max-width: 600px;
+    }
+
+    .matcher-result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Courses & Live Count Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface);
+      color: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      background-color: var(--surface-alt);
+      color: var(--navy);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .filter-btn.active .filter-count {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .course-card.is-hidden {
+      display: none;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .course-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .course-mode {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .course-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .course-desc {
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .course-points {
+      list-style: none;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--navy-soft);
+      flex-grow: 1;
+    }
+
+    .course-points li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .course-points li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .course-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-details strong {
+      color: var(--navy);
+    }
+
+    .course-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+    }
+
+    /* Weekly Timetable Switcher */
+    .timetable-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .timetable-tab {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .timetable-tab:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .timetable-tab.is-active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .timetable-panel {
+      display: none;
+    }
+
+    .timetable-panel.is-active {
+      display: block;
+    }
+
+    .timetable-wrap {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timetable-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      text-align: left;
+    }
+
+    .timetable-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      background-color: #F8F6F1;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timetable-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--navy-soft);
+      vertical-align: top;
+    }
+
+    .timetable-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .timetable-day {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .timetable-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .timetable-note {
+      margin-top: 14px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Teaching Team / Mentors */
+    .mentor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mentor-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mentor-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mentor-monogram {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-color: var(--navy);
+      color: #FAF9F6;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .mentor-monogram.terracotta {
+      background-color: var(--accent);
+    }
+
+    .mentor-head h3 {
+      font-size: 1.18rem;
+      margin-bottom: 2px;
+    }
+
+    .mentor-role {
+      font-size: 0.84rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .mentor-bio {
+      font-size: 0.91rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .mentor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mentor-tag {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      background-color: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testimonial-quote {
+      font-size: 0.95rem;
+      color: var(--navy-soft);
+    }
+
+    .testimonial-author strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .testimonial-author span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1.01rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .faq-trigger:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 24px 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--surface-alt);
+    }
+
+    .faq-item.is-open .faq-panel {
+      display: block;
+      padding-top: 14px;
+    }
+
+    /* Contact & Enhanced Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-heading {
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      margin-bottom: 14px;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .contact-info-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+
+    .contact-info-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .contact-info-item p {
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .contact-info-item a.contact-link {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: rgba(22, 36, 62, 0.28);
+      text-underline-offset: 3px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    .contact-info-item a.contact-link:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .contact-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background-color: var(--surface-alt);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .contact-chip:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .contact-info-item span.subnote {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    /* 3-Step Post-Submission Timeline */
+    .next-steps {
+      margin-top: 26px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+
+    .next-steps h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .timeline-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .timeline-list strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--navy);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+    }
+
+    .form-group input.has-error,
+    .form-group select.has-error {
+      border-color: var(--error-text);
+      background-color: #FFF9F9;
+    }
+
+    .field-error {
+      display: none;
+      color: var(--error-text);
+      font-size: 0.8rem;
+      margin-top: 5px;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .confirmation-panel {
+      display: none;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      color: var(--success-text);
+    }
+
+    .confirmation-panel.is-visible {
+      display: block;
+    }
+
+    .confirmation-panel h4 {
+      color: var(--success-text);
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+
+    .confirmation-panel p {
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .confirmation-summary {
+      background-color: rgba(255, 255, 255, 0.78);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      line-height: 1.65;
+      color: var(--navy);
+    }
+
+    .confirmation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Accessible Syllabus Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(22, 36, 62, 0.58);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 30px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .modal-meta-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .modal-meta-box span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .modal-meta-box strong {
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .modal-modules {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .modal-modules li {
+      background-color: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--navy-soft);
+    }
+
+    .modal-modules strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Floating Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy);
+      color: #D8DFEB;
+      padding: 58px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 24px;
+    }
+
+    .site-footer .wordmark {
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .site-footer .wordmark span {
+      color: #E88663;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: #B6C2D6;
+      max-width: 340px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #B6C2D6;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #93A2BC;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .matcher-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .course-grid,
+      .mentor-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 62px 0;
+      }
+
+      .hero {
+        padding: 48px 0 60px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pillars,
+      .course-grid,
+      .mentor-grid,
+      .testimonial-grid,
+      .form-row,
+      .footer-grid,
+      .modal-meta-grid,
+      .course-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card,
+      .matcher-card,
+      .modal-dialog {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dismissible Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Batch admissions announcement">
+    <div class="container announcement-inner">
+      <div class="announcement-text">
+        <span class="announcement-pill">New Batch</span>
+        <span>IPMAT Quants Crash Course &amp; Class 11–12 evening seats are now open — attend 2 free demo sessions before enrolling.</span>
+        <a href="#contact">Reserve a seat →</a>
+      </div>
+      <button type="button" class="announcement-close" id="dismissAnnouncement" aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="wordmark">PersonalEdge <span>Classes</span></a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#about" data-nav="about">About</a></li>
+          <li><a href="#courses" data-nav="courses">Courses</a></li>
+          <li><a href="#timetable" data-nav="timetable">Timetable</a></li>
+          <li><a href="#mentors" data-nav="mentors">Mentors</a></li>
+          <li><a href="#faq" data-nav="faq">FAQ</a></li>
+          <li><a href="#contact" class="btn btn-primary nav-cta">Book Free Demo</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#about" class="drawer-link">About Us</a>
+    <a href="#courses" class="drawer-link">Courses &amp; Batch Matcher</a>
+    <a href="#timetable" class="drawer-link">Weekly Timetable</a>
+    <a href="#mentors" class="drawer-link">Teaching Team</a>
+    <a href="#results" class="drawer-link">Student Stories</a>
+    <a href="#faq" class="drawer-link">FAQ</a>
+    <a href="#contact" class="btn btn-primary drawer-link">Book a Free Demo Class</a>
+  </div>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Small-Batch Mentoring · Offline &amp; Live Online</span>
+          <h1>Clear concepts, steady practice, and individual attention that shows in scores.</h1>
+          <p class="hero-lead">
+            PersonalEdge Classes helps Class 11–12 and IPMAT / CUET aspirants build strong fundamentals in Quantitative Aptitude, Mathematics, and Commerce without crowded classrooms or rushed syllabi.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a Free Demo Class</a>
+            <a href="#courses" class="btn btn-secondary">Find Your Right Batch</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-value">15 Max</div>
+              <div class="stat-label">Students per batch</div>
+            </div>
+            <div>
+              <div class="stat-value">Weekly</div>
+              <div class="stat-label">Mocks &amp; 1-on-1 review</div>
+            </div>
+            <div>
+              <div class="stat-value">2 Modes</div>
+              <div class="stat-label">Classroom &amp; live online</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Upcoming batches">
+          <span class="hero-card-badge">Admissions Open · 2026–27</span>
+          <h3>Upcoming Batches</h3>
+          <p>Try two live classes before deciding. Every batch includes printed worksheets, recorded backups, and twice-weekly doubt clinics.</p>
+          <ul class="batch-list">
+            <li class="batch-item">
+              <div>
+                <strong>IPMAT Quants Crash Course</strong>
+                <span>Mon–Sat · 90 mins/day · Live + Recordings</span>
+              </div>
+              <span class="batch-tag">Starts Next Mon</span>
+            </li>
+            <li class="batch-item">
+              <div>
+                <strong>IPMAT &amp; JIPMAT Complete Batch</strong>
+                <span>4 Days/Week · Quants + Verbal + LR</span>
+              </div>
+              <span class="batch-tag">Filling Fast</span>
+            </li>
+            <li class="batch-item">
+              <div>
+                <strong>Class 11 &amp; 12 Commerce + Maths</strong>
+                <span>Evening Batches · CBSE &amp; ISC Boards</span>
+              </div>
+              <span class="batch-tag">4 Seats Left</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-subtle" style="width: 100%;">Check Seat Availability</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">About PersonalEdge Classes</span>
+          <h2>Built for students who get lost in 80-student coaching rooms.</h2>
+          <p>
+            Most coaching institutes focus on racing through slides and advertising their top two rankers. At PersonalEdge Classes, every batch is deliberately capped at 15 students so mentors actually know where each student hesitates.
+          </p>
+          <p>
+            Whether a student is preparing for IPMAT Indore &amp; Rohtak, CUET, or aiming for 95%+ in Class 12 Boards, we prioritise first-principles understanding before exam speed. Parents also receive a crisp monthly check-in covering attendance, mock scores, and specific focus areas.
+          </p>
+        </div>
+
+        <div class="pillars reveal">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Concept Before Tricks</h3>
+            <p>Shortcuts only hold up under exam pressure when you understand the logic behind them. Every topic starts from fundamentals.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Structured Doubt Clinics</h3>
+            <p>Dedicated twice-a-week doubt hours ensure homework roadblocks never pile up before school tests or mocks.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Mock Error-Log Sheets</h3>
+            <p>After every test, we review accuracy versus time spent per section so students sharpen selection strategy, not just syllabus.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3>Honest Parent Check-Ins</h3>
+            <p>Monthly progress updates on test consistency and assignment discipline—no last-minute surprises before boards.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses & Batch Matcher Section -->
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Programs &amp; Batches</span>
+          <h2>Courses built around your exam timeline</h2>
+          <p>Use the quick 3-step matcher to get a tailored batch recommendation, or browse and inspect full syllabi below.</p>
+        </div>
+
+        <!-- 3-Step Interactive Batch Matcher -->
+        <div class="matcher-card reveal" aria-label="Find your right batch">
+          <div class="matcher-top">
+            <div>
+              <h3>Find Your Right Batch</h3>
+              <p>Pick your current stage, primary goal, and preferred mode to see the best fit.</p>
+            </div>
+            <button type="button" class="matcher-reset" id="matcherReset">Reset Choices</button>
+          </div>
+
+          <div class="matcher-steps">
+            <div>
+              <span class="matcher-step-label">1. Current Stage</span>
+              <div class="matcher-options" data-step="stage">
+                <button type="button" class="matcher-pill" data-value="class11">Class 11</button>
+                <button type="button" class="matcher-pill" data-value="class12">Class 12</button>
+                <button type="button" class="matcher-pill" data-value="dropper">Drop Year / Entrance Only</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="matcher-step-label">2. Primary Goal</span>
+              <div class="matcher-options" data-step="goal">
+                <button type="button" class="matcher-pill" data-value="ipmat">IPMAT / JIPMAT</button>
+                <button type="button" class="matcher-pill" data-value="cuet">CUET UG</button>
+                <button type="button" class="matcher-pill" data-value="boards">Board Exams (95%+)</button>
+                <button type="button" class="matcher-pill" data-value="crash">Fast Revision / Crash</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="matcher-step-label">3. Preferred Mode</span>
+              <div class="matcher-options" data-step="mode">
+                <button type="button" class="matcher-pill" data-value="Offline Classroom">Offline Classroom</button>
+                <button type="button" class="matcher-pill" data-value="Live Online">Live Online</button>
+                <button type="button" class="matcher-pill" data-value="Flexible / Not Sure Yet">Flexible</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="matcher-result" id="matcherResult" aria-live="polite">
+            <div>
+              <span class="matcher-result-tag">Recommended Batch</span>
+              <h4 id="matcherTitle"></h4>
+              <p id="matcherReason"></p>
+            </div>
+            <div class="matcher-result-actions">
+              <button type="button" class="btn btn-ghost" id="matcherSyllabusBtn">View Syllabus</button>
+              <button type="button" class="btn btn-primary" id="matcherBookBtn">Book Demo for This Batch</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters with Live Count Badges -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter courses by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All Courses <span class="filter-count" data-count-for="all">6</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="entrance" role="tab" aria-selected="false">
+            IPMAT &amp; BBA Entrances <span class="filter-count" data-count-for="entrance">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="boards" role="tab" aria-selected="false">
+            Class 11–12 Boards <span class="filter-count" data-count-for="boards">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="crash" role="tab" aria-selected="false">
+            Crash Courses <span class="filter-count" data-count-for="crash">2</span>
+          </button>
+        </div>
+
+        <div class="course-grid" id="courseGrid">
+          <!-- Course 1 -->
+          <article class="course-card reveal" data-category="crash entrance" data-course-id="ipmat-quants-crash">
+            <div class="course-meta">
+              <span class="course-cat">Crash Course</span>
+              <span class="course-mode">Online &amp; Offline</span>
+            </div>
+            <h3>IPMAT Quants Crash Course</h3>
+            <p class="course-desc">Intensive revision and question-solving sprint covering Arithmetic, Algebra, Modern Maths, and Geometry for IPMAT Indore &amp; Rohtak.</p>
+            <ul class="course-points">
+              <li>Daily 90-minute live problem-solving workshops</li>
+              <li>Topic-wise high-yield drills + 12 full mocks</li>
+              <li>Individual error-log tracking sheet</li>
+            </ul>
+            <div class="course-details">
+              <span>Duration: <strong>8 Weeks</strong></span>
+              <span>Batch Size: <strong>Max 15</strong></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="btn btn-ghost syllabus-btn" data-course-id="ipmat-quants-crash">View Syllabus</button>
+              <button type="button" class="btn btn-subtle enquire-btn" data-course="IPMAT Quants Crash Course">Enquire Now</button>
+            </div>
+          </article>
+
+          <!-- Course 2 -->
+          <article class="course-card reveal" data-category="entrance" data-course-id="ipmat-complete">
+            <div class="course-meta">
+              <span class="course-cat">IPMAT &amp; BBA</span>
+              <span class="course-mode">Online &amp; Offline</span>
+            </div>
+            <h3>IPMAT &amp; JIPMAT Complete Batch</h3>
+            <p class="course-desc">Full-year preparation for IIM Indore, IIM Rohtak, IIM Ranchi, and NMIMS NPAT with balanced focus on Quants, Verbal, and LR.</p>
+            <ul class="course-points">
+              <li>Complete syllabus from basics to higher maths</li>
+              <li>Weekly sectional tests &amp; PI/interview prep</li>
+              <li>Recorded backups for school exam weeks</li>
+            </ul>
+            <div class="course-details">
+              <span>Duration: <strong>10 Months</strong></span>
+              <span>Batch Size: <strong>Max 15</strong></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="btn btn-ghost syllabus-btn" data-course-id="ipmat-complete">View Syllabus</button>
+              <button type="button" class="btn btn-subtle enquire-btn" data-course="IPMAT & JIPMAT Complete Batch">Enquire Now</button>
+            </div>
+          </article>
+
+          <!-- Course 3 -->
+          <article class="course-card reveal" data-category="entrance" data-course-id="cuet-commerce">
+            <div class="course-meta">
+              <span class="course-cat">CUET UG</span>
+              <span class="course-mode">Live Online</span>
+            </div>
+            <h3>CUET General Test &amp; Commerce Domains</h3>
+            <p class="course-desc">Focused MCQ speed-building for Delhi University and top central universities covering General Test, Accounts, and Economics.</p>
+            <ul class="course-points">
+              <li>NCERT line-by-line conceptual coverage</li>
+              <li>Timed CBT mock interface practice</li>
+              <li>Weekly current affairs &amp; reasoning drills</li>
+            </ul>
+            <div class="course-details">
+              <span>Duration: <strong>5 Months</strong></span>
+              <span>Batch Size: <strong>Max 15</strong></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="btn btn-ghost syllabus-btn" data-course-id="cuet-commerce">View Syllabus</button>
+              <button type="button" class="btn btn-subtle enquire-btn" data-course="CUET General Test & Commerce Domains">Enquire Now</button>
+            </div>
+          </article>
+
+          <!-- Course 4 -->
+          <article class="course-card reveal" data-category="boards" data-course-id="class12-commerce">
+            <div class="course-meta">
+              <span class="course-cat">Class 12 Boards</span>
+              <span class="course-mode">Offline &amp; Hybrid</span>
+            </div>
+            <h3>Class 12 Accountancy &amp; Economics</h3>
+            <p class="course-desc">Board-focused clarity on Partnership, Company Accounts, Financial Analysis, Macroeconomics, and Indian Economic Development.</p>
+            <ul class="course-points">
+              <li>Step-marking presentation training for CBSE/ISC</li>
+              <li>Chapter-end written tests with checked scripts</li>
+              <li>Full pre-board series in Dec–Jan</li>
+            </ul>
+            <div class="course-details">
+              <span>Duration: <strong>Full Session</strong></span>
+              <span>Batch Size: <strong>Max 12</strong></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="btn btn-ghost syllabus-btn" data-course-id="class12-commerce">View Syllabus</button>
+              <button type="button" class="btn btn-subtle enquire-btn" data-course="Class 12 Accountancy & Economics">Enquire Now</button>
+            </div>
+          </article>
+
+          <!-- Course 5 -->
+          <article class="course-card reveal" data-category="boards" data-course-id="class11-12-maths">
+            <div class="course-meta">
+              <span class="course-cat">Class 11–12</span>
+              <span class="course-mode">Offline &amp; Hybrid</span>
+            </div>
+            <h3>Class 11 &amp; 12 Applied / Core Maths</h3>
+            <p class="course-desc">Structured problem-solving for Commerce and Science students looking to turn Mathematics into a reliable high-scoring subject.</p>
+            <ul class="course-points">
+              <li>Calculus, Financial Maths, Probability &amp; Matrices</li>
+              <li>NCERT + Exemplar + past 10-year paper drills</li>
+              <li>Doubt clinics before every school unit test</li>
+            </ul>
+            <div class="course-details">
+              <span>Duration: <strong>Full Session</strong></span>
+              <span>Batch Size: <strong>Max 12</strong></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="btn btn-ghost syllabus-btn" data-course-id="class11-12-maths">View Syllabus</button>
+              <button type="button" class="btn btn-subtle enquire-btn" data-course="Class 11 & 12 Applied / Core Maths">Enquire Now</button>
+            </div>
+          </article>
+
+          <!-- Course 6 -->
+          <article class="course-card reveal" data-category="crash boards" data-course-id="board-bootcamp">
+            <div class="course-meta">
+              <span class="course-cat">Revision Sprint</span>
+              <span class="course-mode">Online &amp; Offline</span>
+            </div>
+            <h3>Board Exam 60-Day Revision Bootcamp</h3>
+            <p class="course-desc">Fast-paced sample paper practice and weak-chapter turnaround for Class 12 students heading into final board exams.</p>
+            <ul class="course-points">
+              <li>10 full-length timed mock papers with evaluation</li>
+              <li>Case-study &amp; assertion-reason question banks</li>
+              <li>1-on-1 paper review with mentor</li>
+            </ul>
+            <div class="course-details">
+              <span>Duration: <strong>60 Days</strong></span>
+              <span>Batch Size: <strong>Max 15</strong></span>
+            </div>
+            <div class="course-actions">
+              <button type="button" class="btn btn-ghost syllabus-btn" data-course-id="board-bootcamp">View Syllabus</button>
+              <button type="button" class="btn btn-subtle enquire-btn" data-course="Board Exam 60-Day Revision Bootcamp">Enquire Now</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Batch Timetable -->
+    <section id="timetable" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Weekly Schedule</span>
+          <h2>Planned around school hours, never competing with them</h2>
+          <p>Switch between tracks to inspect typical weekly slots, doubt clinics, and mock test windows.</p>
+        </div>
+
+        <div class="timetable-tabs reveal" role="tablist" aria-label="Weekly timetable tracks">
+          <button type="button" class="timetable-tab is-active" data-track="track-ipmat" role="tab" aria-selected="true">IPMAT &amp; BBA Entrances</button>
+          <button type="button" class="timetable-tab" data-track="track-boards" role="tab" aria-selected="false">Class 11–12 Boards</button>
+          <button type="button" class="timetable-tab" data-track="track-crash" role="tab" aria-selected="false">Crash &amp; Weekend Mocks</button>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="timetable-panel is-active reveal" id="track-ipmat" role="tabpanel">
+          <div class="timetable-wrap">
+            <table class="timetable-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Timing</th>
+                  <th>Session Focus</th>
+                  <th>Format</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="timetable-day">Monday &amp; Wednesday</td>
+                  <td>5:30 PM – 7:00 PM</td>
+                  <td>Quantitative Aptitude — Arithmetic, Algebra &amp; Higher Maths</td>
+                  <td><span class="timetable-badge">Concept + Drills</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Tuesday &amp; Thursday</td>
+                  <td>6:00 PM – 7:15 PM</td>
+                  <td>Verbal Ability, Reading Comprehension &amp; Logical Reasoning</td>
+                  <td><span class="timetable-badge">Live Workshop</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Friday</td>
+                  <td>5:30 PM – 6:45 PM</td>
+                  <td>Open Doubt Clinic &amp; Previous-Week Error Log Review</td>
+                  <td><span class="timetable-badge">1-on-1 Support</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Sunday</td>
+                  <td>10:00 AM – 12:30 PM</td>
+                  <td>Full-Length IPMAT / JIPMAT Mock + Mentor Strategy Debrief</td>
+                  <td><span class="timetable-badge">Weekly Mock</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="timetable-note">Recorded backup sessions are shared within 12 hours whenever school practicals or unit tests clash with evening timings.</p>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="timetable-panel" id="track-boards" role="tabpanel">
+          <div class="timetable-wrap">
+            <table class="timetable-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Timing</th>
+                  <th>Session Focus</th>
+                  <th>Format</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="timetable-day">Monday, Wed &amp; Friday</td>
+                  <td>4:00 PM – 5:15 PM</td>
+                  <td>Class 12 Accountancy &amp; Applied / Core Mathematics</td>
+                  <td><span class="timetable-badge">Board Track</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Tuesday &amp; Thursday</td>
+                  <td>4:15 PM – 5:30 PM</td>
+                  <td>Macroeconomics, Indian Economic Dev. &amp; Case-Study Writing</td>
+                  <td><span class="timetable-badge">Concept + Notes</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Saturday</td>
+                  <td>4:00 PM – 5:30 PM</td>
+                  <td>Written Chapter Test (Step-Marking Evaluation)</td>
+                  <td><span class="timetable-badge">Checked Scripts</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Sunday (Optional)</td>
+                  <td>11:00 AM – 12:00 PM</td>
+                  <td>Pre-Unit-Test Doubt Clearance &amp; Notebook Review</td>
+                  <td><span class="timetable-badge">Doubt Clinic</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="timetable-note">Separate batches are maintained for Class 11 and Class 12 students so pacing stays aligned with school term calendars.</p>
+        </div>
+
+        <!-- Tab 3 -->
+        <div class="timetable-panel" id="track-crash" role="tabpanel">
+          <div class="timetable-wrap">
+            <table class="timetable-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Timing</th>
+                  <th>Session Focus</th>
+                  <th>Format</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="timetable-day">Mon – Fri</td>
+                  <td>7:15 PM – 8:45 PM</td>
+                  <td>High-Yield Problem Sprint (IPMAT Quants / 60-Day Board Revision)</td>
+                  <td><span class="timetable-badge">Daily Sprint</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Saturday</td>
+                  <td>6:00 PM – 7:30 PM</td>
+                  <td>Timed Sectional Drill &amp; Question-Selection Strategy</td>
+                  <td><span class="timetable-badge">Speed Lab</span></td>
+                </tr>
+                <tr>
+                  <td class="timetable-day">Sunday</td>
+                  <td>9:30 AM – 12:00 PM</td>
+                  <td>Simulated Full Exam + Individual Score Breakdown</td>
+                  <td><span class="timetable-badge">Full Mock</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="timetable-note">Ideal for students who have finished a first pass of the syllabus and want structured speed, accuracy, and exam temperament.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaching Team / Mentor Spotlight -->
+    <section id="mentors" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Teaching Team</span>
+          <h2>Small batches taught directly by core mentors</h2>
+          <p>No rotating guest lecturers—the mentor who teaches your demo session stays with your batch through exam day.</p>
+        </div>
+
+        <div class="mentor-grid">
+          <article class="mentor-card reveal">
+            <div class="mentor-head">
+              <div class="mentor-monogram" aria-hidden="true">RK</div>
+              <div>
+                <h3>Rohan Kulkarni</h3>
+                <div class="mentor-role">Lead Quantitative Aptitude &amp; Maths</div>
+              </div>
+            </div>
+            <p class="mentor-bio">
+              Specialises in helping non-Maths and hesitant Commerce students build genuine confidence in Arithmetic, Algebra, and Modern Maths through structured, step-by-step drills.
+            </p>
+            <div class="mentor-tags">
+              <span class="mentor-tag">IPMAT Quants</span>
+              <span class="mentor-tag">Applied Maths</span>
+              <span class="mentor-tag">Mock Strategy</span>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-head">
+              <div class="mentor-monogram terracotta" aria-hidden="true">ND</div>
+              <div>
+                <h3>Neha Deshmukh</h3>
+                <div class="mentor-role">Accountancy &amp; Economics Mentor</div>
+              </div>
+            </div>
+            <p class="mentor-bio">
+              Focuses on conceptual clarity, CBSE/ISC step-marking formats, and clean working-note presentation so students stop losing avoidable marks in board papers.
+            </p>
+            <div class="mentor-tags">
+              <span class="mentor-tag">Class 11–12 Accounts</span>
+              <span class="mentor-tag">Economics</span>
+              <span class="mentor-tag">CUET Domains</span>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-head">
+              <div class="mentor-monogram" aria-hidden="true">AS</div>
+              <div>
+                <h3>Aditya Sen</h3>
+                <div class="mentor-role">Verbal Ability, LR &amp; Interview Prep</div>
+              </div>
+            </div>
+            <p class="mentor-bio">
+              Guides entrance aspirants through Reading Comprehension accuracy, para-jumbles, logical puzzles, and personal interview articulation for IIM and top BBA admissions.
+            </p>
+            <div class="mentor-tags">
+              <span class="mentor-tag">Verbal &amp; RC</span>
+              <span class="mentor-tag">Logical Reasoning</span>
+              <span class="mentor-tag">PI Prep</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="results" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Student &amp; Parent Feedback</span>
+          <h2>What learners say after a term with us</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card reveal">
+            <p class="testimonial-quote">
+              “I was terrified of Quantitative Aptitude after dropping Maths in Class 11. The IPMAT Quants Crash Course broke Arithmetic and Algebra down so cleanly that I cleared the sectional cutoff comfortably.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Ananya Sharma</strong>
+              <span>IPMAT Aspirant · 2026 Batch</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <p class="testimonial-quote">
+              “Unlike bigger centres where my son hesitated to raise his hand, here the teacher actually checks every student's notebook. His Accountancy score jumped from 68 in half-yearly to 94 in boards.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Rajesh Khandelwal</strong>
+              <span>Parent of Class 12 Student</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <p class="testimonial-quote">
+              “The weekly mock review sheet made the biggest difference. Instead of blindly solving 50 questions a day, I learned which questions to skip in the first round and how to keep accuracy high.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Devansh Verma</strong>
+              <span>CUET &amp; BBA Entrance Batch</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Common Questions</span>
+          <h2>Before you book a demo class</h2>
+          <p>Quick answers on batch timings, trial classes, and study material.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Can I attend a free demo class before paying fees?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Yes. Every student can attend up to two free trial sessions in an active batch so both the student and parents can evaluate the teaching style before enrolling.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need a Maths background in Class 11–12 to join IPMAT batches?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Not at all. Many of our IPMAT students are from non-Maths Commerce or Humanities streams. We start with bridge sessions on foundational Algebra, Number Systems, and Arithmetic before moving to exam-level questions.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What happens if I miss a class due to school exams or illness?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Every session is recorded and shared within 12 hours along with the annotated class notes. You can also book a 15-minute doubt slot later that week to catch up.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Are study materials and mock tests included in the course fee?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Yes. Printed topic booklets (or PDF handouts for online learners), weekly practice sheets, and the full sectional and mock test series are all included with no hidden charges.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What are the batch timings for school-going students?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Regular batches run in late afternoon and evening slots between 4:00 PM and 8:45 PM on weekdays, with weekend mock tests and doubt clinics so school hours are never disturbed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Enhanced Demo Booking Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Get in Touch</span>
+          <h2 class="contact-heading">Book a free demo or ask about upcoming batches.</h2>
+          <p style="color: var(--muted);">
+            Fill out the form or message us directly on WhatsApp. Our academic coordinator will share upcoming trial class timings and fee details within 24 hours.
+          </p>
+
+          <ul class="contact-info-list">
+            <li class="contact-info-item">
+              <strong>Visiting Hours</strong>
+              <p>Monday – Saturday, 10:00 AM to 7:30 PM</p>
+              <span class="subnote">Walk-in counselling available by prior appointment</span>
+            </li>
+
+            <li class="contact-info-item">
+              <strong>Phone &amp; WhatsApp</strong>
+              <p><a class="contact-link" href="tel:+916377963983">+91 63779 63983</a></p>
+              <div class="contact-action-row">
+                <a class="contact-chip" href="tel:+916377963983">Call Now</a>
+                <a class="contact-chip" href="https://wa.me/916377963983?text=Hi%20PersonalEdge%20Classes%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+              </div>
+              <span class="subnote">Quick queries answered during working hours</span>
+            </li>
+
+            <li class="contact-info-item">
+              <strong>Email</strong>
+              <p><a class="contact-link" href="mailto:admissions@personaledgeclasses.in">admissions@personaledgeclasses.in</a></p>
+              <p style="margin-top: 4px;"><a class="contact-link" href="mailto:Mantragidwani1234@gmail.com">Mantragidwani1234@gmail.com</a></p>
+              <span class="subnote">For batch schedules, syllabus PDFs, and fee structure</span>
+            </li>
+          </ul>
+
+          <div class="next-steps">
+            <h4>What Happens After You Submit</h4>
+            <ol class="timeline-list">
+              <li>
+                <span class="timeline-dot">1</span>
+                <div>
+                  <strong>Coordinator Call / WhatsApp (Within 24 hrs)</strong>
+                  We confirm your student's current syllabus level and share available trial slots.
+                </div>
+              </li>
+              <li>
+                <span class="timeline-dot">2</span>
+                <div>
+                  <strong>Attend 2 Free Demo Sessions</strong>
+                  Experience a real live batch—no pre-recorded sales pitch.
+                </div>
+              </li>
+              <li>
+                <span class="timeline-dot">3</span>
+                <div>
+                  <strong>Batch Placement &amp; Study Plan</strong>
+                  If it feels like a good fit, you receive your weekly study calendar and material kit.
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Request a Free Demo Class</h3>
+          <p>No spam—only batch details and your preferred trial class timing.</p>
+
+          <form id="demoForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentName">Student / Parent Name *</label>
+                <input type="text" id="studentName" name="studentName" placeholder="e.g., Aarav Mehta" required />
+                <span class="field-error" id="nameError">Please enter your full name (at least 2 characters).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone / WhatsApp Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required />
+                <span class="field-error" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                <span class="field-error" id="emailError">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="studentClass">Current Class / Status *</label>
+                <select id="studentClass" name="studentClass" required>
+                  <option value="">Select class...</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                  <option value="Drop Year / Entrance Aspirant">Drop Year / Entrance Aspirant</option>
+                  <option value="Parent Enquiring">Parent Enquiring</option>
+                </select>
+                <span class="field-error" id="classError">Please select your current class.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="courseSelect">Course Interested In *</label>
+              <select id="courseSelect" name="courseSelect" required>
+                <option value="">Choose a course...</option>
+                <option value="IPMAT Quants Crash Course">IPMAT Quants Crash Course</option>
+                <option value="IPMAT & JIPMAT Complete Batch">IPMAT &amp; JIPMAT Complete Batch</option>
+                <option value="CUET General Test & Commerce Domains">CUET General Test &amp; Commerce Domains</option>
+                <option value="Class 12 Accountancy & Economics">Class 12 Accountancy &amp; Economics</option>
+                <option value="Class 11 & 12 Applied / Core Maths">Class 11 &amp; 12 Applied / Core Maths</option>
+                <option value="Board Exam 60-Day Revision Bootcamp">Board Exam 60-Day Revision Bootcamp</option>
+              </select>
+              <span class="field-error" id="courseError">Please choose a course.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredMode">Preferred Mode</label>
+              <select id="preferredMode" name="preferredMode">
+                <option value="Offline Classroom">Offline Classroom</option>
+                <option value="Live Online">Live Online</option>
+                <option value="Flexible / Not Sure Yet">Flexible / Not Sure Yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Questions or Preferred Call Timing (Optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Mention your target exam year or a good time to call..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Demo Request</button>
+          </form>
+
+          <!-- Inline Confirmation Panel -->
+          <div class="confirmation-panel" id="confirmationPanel" role="status" aria-live="polite">
+            <h4>Demo Request Received</h4>
+            <p>Thank you for reaching out to PersonalEdge Classes. You can copy your request details below or send them directly on WhatsApp for an instant slot check.</p>
+            <div class="confirmation-summary" id="confirmationSummary"></div>
+            <div class="confirmation-actions">
+              <button type="button" class="btn btn-primary" id="copyDetailsBtn">Copy Request Details</button>
+              <button type="button" class="btn btn-secondary" id="resetFormBtn">Submit Another Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Syllabus Modal -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="modalCourseCategory" style="margin-bottom: 6px;">Course Syllabus</span>
+          <h3 id="modalCourseTitle" style="font-size: 1.48rem;">Course Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close syllabus modal">×</button>
+      </div>
+
+      <div class="modal-meta-grid">
+        <div class="modal-meta-box">
+          <span>Duration</span>
+          <strong id="modalDuration">—</strong>
+        </div>
+        <div class="modal-meta-box">
+          <span>Schedule</span>
+          <strong id="modalSchedule">—</strong>
+        </div>
+        <div class="modal-meta-box">
+          <span>Testing</span>
+          <strong id="modalMocks">—</strong>
+        </div>
+      </div>
+
+      <ul class="modal-modules" id="modalModules"></ul>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="closeModalSecondary">Close</button>
+        <button type="button" class="btn btn-primary" id="modalBookDemoBtn">Book Free Demo for This Course</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="wordmark">PersonalEdge <span>Classes</span></a>
+          <p class="footer-desc">
+            Small-batch coaching focused on clear fundamentals, consistent testing, and honest academic guidance for Class 11–12 and management entrance aspirants.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#courses">Courses &amp; Batch Matcher</a></li>
+            <li><a href="#timetable">Weekly Timetable</a></li>
+            <li><a href="#mentors">Teaching Team</a></li>
+            <li><a href="#faq">Common Questions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Admissions &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="#contact">Book a Free Demo</a></li>
+            <li><a href="tel:+916377963983">+91 63779 63983</a> · <a href="https://wa.me/916377963983" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="mailto:admissions@personaledgeclasses.in">admissions@personaledgeclasses.in</a></li>
+            <li><a href="mailto:Mantragidwani1234@gmail.com">Mantragidwani1234@gmail.com</a></li>
+            <li>Mon–Sat · 10:00 AM – 7:30 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>PersonalEdge Classes · Concept-First Academic Mentoring</span>
+        <span>Offline &amp; Live Online Batches</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 0. Course Syllabus Data
+      const SYLLABI = {
+        'ipmat-quants-crash': {
+          title: 'IPMAT Quants Crash Course',
+          category: 'Crash Course · IPMAT Indore & Rohtak',
+          duration: '8 Weeks',
+          schedule: 'Mon–Sat · 90 mins/day',
+          mocks: '12 Full + 20 Sectionals',
+          modules: [
+            { name: 'Module 1: High-Yield Arithmetic', desc: 'Percentages, Profit & Loss, Ratio, Mixtures, Time-Speed-Distance, and Time & Work with rapid framing methods.' },
+            { name: 'Module 2: Core & Higher Algebra', desc: 'Quadratic & Higher-Degree Equations, Inequalities, Logarithms, Functions, and Sequences & Series.' },
+            { name: 'Module 3: Modern Maths & Number System', desc: 'Permutations & Combinations, Probability, Set Theory, Remainders, and Factorials.' },
+            { name: 'Module 4: Geometry, Mensuration & Mock Sprints', desc: 'Triangles, Circles, Coordinate Geometry, Short-Answer (SA) accuracy drills, and full-length mock debriefs.' }
+          ]
+        },
+        'ipmat-complete': {
+          title: 'IPMAT & JIPMAT Complete Batch',
+          category: 'Full-Year Entrance Program',
+          duration: '10 Months',
+          schedule: '4 Days/Wk + Sun Mocks',
+          mocks: '30 Full Mocks + PI Prep',
+          modules: [
+            { name: 'Module 1: Foundation Bridge (Non-Maths Friendly)', desc: 'Core algebraic manipulation, number properties, and calculation fluency before exam-level problems.' },
+            { name: 'Module 2: Complete Quantitative Aptitude', desc: 'Full coverage of Arithmetic, Algebra, Geometry, Matrices, Determinants, and Probability.' },
+            { name: 'Module 3: Verbal Ability & Reading Comprehension', desc: 'RC tone/inference passages, para-jumbles, para-completion, vocabulary in context, and grammar accuracy.' },
+            { name: 'Module 4: Logical Reasoning & Interview Readiness', desc: 'Arrangements, games & tournaments, DI sets, plus mock personal interviews and academic profile polishing.' }
+          ]
+        },
+        'cuet-commerce': {
+          title: 'CUET General Test & Commerce Domains',
+          category: 'CUET UG · Central Universities',
+          duration: '5 Months',
+          schedule: '4 Days/Wk · Live Online',
+          mocks: '25 CBT Mocks',
+          modules: [
+            { name: 'Module 1: NCERT Domain Mastery (Accounts)', desc: 'Line-by-line NCERT coverage of Partnership, Company Accounts, Ratio Analysis, and Cash Flow Statements.' },
+            { name: 'Module 2: NCERT Domain Mastery (Economics)', desc: 'National Income, Money & Banking, Determination of Income, Government Budget, and Indian Economy.' },
+            { name: 'Module 3: General Test Quant & Reasoning', desc: 'Class 8–10 level Quant speed drills, coding-decoding, syllogisms, blood relations, and data interpretation.' },
+            { name: 'Module 4: Timed CBT Simulation', desc: '45-minute domain sprints focused on zero negative-marking discipline and question selection.' }
+          ]
+        },
+        'class12-commerce': {
+          title: 'Class 12 Accountancy & Economics',
+          category: 'Class 12 Boards · CBSE & ISC',
+          duration: 'Full Academic Session',
+          schedule: '5 Days/Wk + Sat Tests',
+          mocks: 'Chapter Tests + 6 Pre-Boards',
+          modules: [
+            { name: 'Module 1: Partnership Accounting', desc: 'Fundamentals, Goodwill, Admission, Retirement, Death, and Dissolution with neat working-note formats.' },
+            { name: 'Module 2: Company Accounts & Financial Analysis', desc: 'Issue of Shares & Debentures, Financial Statements, Accounting Ratios, and Cash Flow Statements.' },
+            { name: 'Module 3: Introductory Macroeconomics', desc: 'National Income numericals, Banking, AD-AS equilibrium, Balance of Payments, and Foreign Exchange.' },
+            { name: 'Module 4: Indian Economic Development & Board Presentation', desc: 'Structured point-wise answer writing, case studies, and full-syllabus timed pre-board evaluations.' }
+          ]
+        },
+        'class11-12-maths': {
+          title: 'Class 11 & 12 Applied / Core Maths',
+          category: 'Class 11–12 Mathematics',
+          duration: 'Full Academic Session',
+          schedule: '3 Days/Wk + Doubt Clinic',
+          mocks: 'Bi-Weekly Written Tests',
+          modules: [
+            { name: 'Module 1: Algebra & Matrices', desc: 'Matrices, Determinants, Linear Programming, and Quant/Numbers for Applied Maths.' },
+            { name: 'Module 2: Differential & Integral Calculus', desc: 'Limits, Continuity, Derivatives, Applications of Derivatives, Integrals, and Differential Equations.' },
+            { name: 'Module 3: Probability & Inferential Statistics', desc: 'Bayes Theorem, Probability Distributions, Time Series, and Index Numbers.' },
+            { name: 'Module 4: Financial Maths & Past-Paper Mastery', desc: 'EMI, Sinking Funds, Perpetuity, NCERT Exemplar, and 10-year board question banks.' }
+          ]
+        },
+        'board-bootcamp': {
+          title: 'Board Exam 60-Day Revision Bootcamp',
+          category: 'Final Board Revision Sprint',
+          duration: '60 Days',
+          schedule: 'Mon–Sat · Evening Sprint',
+          mocks: '10 Checked Full Papers',
+          modules: [
+            { name: 'Weeks 1–3: High-Weightage Chapter Turnaround', desc: 'Targeted revision of top-weightage units where students commonly drop 15–20 marks.' },
+            { name: 'Weeks 4–5: Case-Study & Assertion-Reason Lab', desc: 'Focused practice on competency-based and HOTS questions introduced in recent board patterns.' },
+            { name: 'Weeks 6–8: 10 Full-Length Timed Mock Papers', desc: 'Strict 3-hour exam simulation with line-by-line checking and 1-on-1 mentor feedback.' }
+          ]
+        }
+      };
+
+      // 1. Dismissible Announcement Bar
+      const announcementBar = document.getElementById('announcementBar');
+      const dismissAnnouncement = document.getElementById('dismissAnnouncement');
+      dismissAnnouncement.addEventListener('click', function () {
+        announcementBar.classList.add('is-dismissed');
+      });
+
+      // 2. Scroll Progress Bar & Back to Top
+      const scrollProgress = document.getElementById('scrollProgress');
+      const backToTop = document.getElementById('backToTop');
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        scrollProgress.style.width = pct + '%';
+        backToTop.classList.toggle('is-visible', scrollTop > 480);
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 3. Mobile Navigation Drawer
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+
+      function setDrawerState(isOpen) {
+        mobileDrawer.classList.toggle('is-open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      }
+
+      menuToggle.addEventListener('click', function () {
+        setDrawerState(!mobileDrawer.classList.contains('is-open'));
+      });
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawerState(false);
+        });
+      });
+
+      // 4. IntersectionObserver: Scroll Reveal & Active Nav Highlighting
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+        const trackedSections = ['about', 'courses', 'timetable', 'mentors', 'faq']
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.id;
+              navLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('data-nav') === activeId);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        trackedSections.forEach(function (sec) {
+          navObserver.observe(sec);
+        });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 5. Category Course Filters + Live Count Badges
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const courseCards = document.querySelectorAll('.course-card');
+
+      function updateFilterCounts() {
+        filterButtons.forEach(function (btn) {
+          const cat = btn.getAttribute('data-filter');
+          let count = 0;
+          courseCards.forEach(function (card) {
+            const cats = (card.getAttribute('data-category') || '').split(' ');
+            if (cat === 'all' || cats.includes(cat)) count++;
+          });
+          const badge = btn.querySelector('.filter-count');
+          if (badge) badge.textContent = String(count);
+        });
+      }
+      updateFilterCounts();
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selected = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          courseCards.forEach(function (card) {
+            const categories = (card.getAttribute('data-category') || '').split(' ');
+            const shouldShow = selected === 'all' || categories.includes(selected);
+            card.classList.toggle('is-hidden', !shouldShow);
+          });
+        });
+      });
+
+      // 6. Interactive 3-Step Batch Matcher
+      const matcherState = { stage: null, goal: null, mode: null };
+      const matcherPills = document.querySelectorAll('.matcher-pill');
+      const matcherReset = document.getElementById('matcherReset');
+      const matcherResult = document.getElementById('matcherResult');
+      const matcherTitle = document.getElementById('matcherTitle');
+      const matcherReason = document.getElementById('matcherReason');
+      const matcherSyllabusBtn = document.getElementById('matcherSyllabusBtn');
+      const matcherBookBtn = document.getElementById('matcherBookBtn');
+      let currentRecommendedId = null;
+
+      function computeRecommendation() {
+        if (!matcherState.stage || !matcherState.goal || !matcherState.mode) {
+          matcherResult.classList.remove('is-visible');
+          return;
+        }
+
+        let recId = 'ipmat-complete';
+        let reason = 'Balances complete syllabus depth with weekly mocks and school-friendly timings.';
+
+        if (matcherState.goal === 'crash') {
+          if (matcherState.stage === 'class12') {
+            recId = 'board-bootcamp';
+            reason = 'Built specifically for Class 12 students needing rapid sample-paper practice and weak-chapter turnaround.';
+          } else {
+            recId = 'ipmat-quants-crash';
+            reason = 'High-intensity daily Quant workshops and 12 full mocks to quickly sharpen IPMAT speed and accuracy.';
+          }
+        } else if (matcherState.goal === 'cuet') {
+          recId = 'cuet-commerce';
+          reason = 'Targets NCERT line-by-line domain mastery plus timed CBT General Test drills for top central universities.';
+        } else if (matcherState.goal === 'boards') {
+          if (matcherState.stage === 'class11') {
+            recId = 'class11-12-maths';
+            reason = 'Builds strong conceptual depth in Class 11 Applied / Core Maths with pre-unit-test doubt clinics.';
+          } else {
+            recId = 'class12-commerce';
+            reason = 'Focused on CBSE/ISC step-marking presentation, checked weekly tests, and full pre-board evaluations.';
+          }
+        } else if (matcherState.goal === 'ipmat') {
+          if (matcherState.stage === 'dropper') {
+            recId = 'ipmat-quants-crash';
+            reason = 'Fast-paced Quant mastery paired with mock error-log analysis—ideal if you already have a baseline pass.';
+          } else {
+            recId = 'ipmat-complete';
+            reason = 'Covers Quants, Verbal, and LR from basics with recorded backups during your school exam weeks.';
+          }
+        }
+
+        currentRecommendedId = recId;
+        const courseData = SYLLABI[recId];
+        matcherTitle.textContent = courseData.title + ' (' + matcherState.mode + ')';
+        matcherReason.textContent = reason;
+        matcherResult.classList.add('is-visible');
+      }
+
+      matcherPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const group = pill.closest('.matcher-options');
+          const step = group.getAttribute('data-step');
+          group.querySelectorAll('.matcher-pill').forEach(function (p) {
+            p.classList.remove('is-selected');
+          });
+          pill.classList.add('is-selected');
+          matcherState[step] = pill.getAttribute('data-value');
+          computeRecommendation();
+        });
+      });
+
+      matcherReset.addEventListener('click', function () {
+        matcherState.stage = null;
+        matcherState.goal = null;
+        matcherState.mode = null;
+        currentRecommendedId = null;
+        matcherPills.forEach(function (p) { p.classList.remove('is-selected'); });
+        matcherResult.classList.remove('is-visible');
+      });
+
+      // 7. Helper: Jump to Demo Form & Pre-select Course (and optionally mode)
+      const courseSelect = document.getElementById('courseSelect');
+      const preferredMode = document.getElementById('preferredMode');
+      const contactSection = document.getElementById('contact');
+      const demoForm = document.getElementById('demoForm');
+      const confirmationPanel = document.getElementById('confirmationPanel');
+      const studentName = document.getElementById('studentName');
+
+      function jumpToEnquiry(courseName, modeValue) {
+        if (confirmationPanel.classList.contains('is-visible')) {
+          confirmationPanel.classList.remove('is-visible');
+          demoForm.style.display = 'block';
+        }
+        if (courseName) {
+          courseSelect.value = courseName;
+          courseSelect.classList.remove('has-error');
+          document.getElementById('courseError').classList.remove('is-visible');
+        }
+        if (modeValue && preferredMode) {
+          preferredMode.value = modeValue;
+        }
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () {
+          studentName.focus();
+        }, 420);
+      }
+
+      document.querySelectorAll('.enquire-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          jumpToEnquiry(btn.getAttribute('data-course'));
+        });
+      });
+
+      matcherBookBtn.addEventListener('click', function () {
+        if (!currentRecommendedId) return;
+        const courseData = SYLLABI[currentRecommendedId];
+        jumpToEnquiry(courseData.title, matcherState.mode);
+      });
+
+      // 8. Accessible Syllabus Modal
+      const syllabusModal = document.getElementById('syllabusModal');
+      const modalCourseCategory = document.getElementById('modalCourseCategory');
+      const modalCourseTitle = document.getElementById('modalCourseTitle');
+      const modalDuration = document.getElementById('modalDuration');
+      const modalSchedule = document.getElementById('modalSchedule');
+      const modalMocks = document.getElementById('modalMocks');
+      const modalModules = document.getElementById('modalModules');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const closeModalSecondary = document.getElementById('closeModalSecondary');
+      const modalBookDemoBtn = document.getElementById('modalBookDemoBtn');
+      let lastFocusedEl = null;
+      let activeModalCourseTitle = '';
+
+      function openSyllabusModal(courseId) {
+        const data = SYLLABI[courseId];
+        if (!data) return;
+
+        lastFocusedEl = document.activeElement;
+        activeModalCourseTitle = data.title;
+        modalCourseCategory.textContent = data.category;
+        modalCourseTitle.textContent = data.title;
+        modalDuration.textContent = data.duration;
+        modalSchedule.textContent = data.schedule;
+        modalMocks.textContent = data.mocks;
+
+        modalModules.textContent = '';
+        data.modules.forEach(function (mod) {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = mod.name;
+          const span = document.createElement('span');
+          span.textContent = mod.desc;
+          li.appendChild(strong);
+          li.appendChild(span);
+          modalModules.appendChild(li);
+        });
+
+        syllabusModal.classList.add('is-open');
+        syllabusModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        closeModalBtn.focus();
+      }
+
+      function closeSyllabusModal() {
+        syllabusModal.classList.remove('is-open');
+        syllabusModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('.syllabus-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openSyllabusModal(btn.getAttribute('data-course-id'));
+        });
+      });
+
+      matcherSyllabusBtn.addEventListener('click', function () {
+        if (currentRecommendedId) openSyllabusModal(currentRecommendedId);
+      });
+
+      closeModalBtn.addEventListener('click', closeSyllabusModal);
+      closeModalSecondary.addEventListener('click', closeSyllabusModal);
+
+      syllabusModal.addEventListener('click', function (e) {
+        if (e.target === syllabusModal) closeSyllabusModal();
+      });
+
+      modalBookDemoBtn.addEventListener('click', function () {
+        const selectedCourse = activeModalCourseTitle;
+        closeSyllabusModal();
+        jumpToEnquiry(selectedCourse);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (syllabusModal.classList.contains('is-open')) closeSyllabusModal();
+          if (mobileDrawer.classList.contains('is-open')) setDrawerState(false);
+        }
+      });
+
+      // 9. Weekly Timetable Switcher
+      const timetableTabs = document.querySelectorAll('.timetable-tab');
+      const timetablePanels = document.querySelectorAll('.timetable-panel');
+
+      timetableTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetId = tab.getAttribute('data-track');
+          timetableTabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+
+          timetablePanels.forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.id === targetId);
+          });
+        });
+      });
+
+      // 10. Single-Open FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', function () {
+          const alreadyOpen = item.classList.contains('is-open');
+          faqItems.forEach(function (other) {
+            other.classList.remove('is-open');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!alreadyOpen) {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // 11. Enhanced Form Validation (Blur + Submit) & Copy Request Details
+      const phone = document.getElementById('phone');
+      const email = document.getElementById('email');
+      const studentClass = document.getElementById('studentClass');
+      const messageField = document.getElementById('message');
+      const confirmationSummary = document.getElementById('confirmationSummary');
+      const copyDetailsBtn = document.getElementById('copyDetailsBtn');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+      let lastSummaryText = '';
+
+      function setFieldError(inputEl, errorId, isError) {
+        inputEl.classList.toggle('has-error', isError);
+        document.getElementById(errorId).classList.toggle('is-visible', isError);
+        return !isError;
+      }
+
+      function validateName() {
+        return setFieldError(studentName, 'nameError', studentName.value.trim().length < 2);
+      }
+
+      function validatePhone() {
+        const digits = phone.value.replace(/\D/g, '');
+        return setFieldError(phone, 'phoneError', digits.length < 10 || digits.length > 13);
+      }
+
+      function validateEmail() {
+        const val = email.value.trim();
+        return setFieldError(email, 'emailError', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
+      }
+
+      function validateClass() {
+        return setFieldError(studentClass, 'classError', !studentClass.value);
+      }
+
+      function validateCourse() {
+        return setFieldError(courseSelect, 'courseError', !courseSelect.value);
+      }
+
+      studentName.addEventListener('blur', validateName);
+      phone.addEventListener('blur', validatePhone);
+      email.addEventListener('blur', validateEmail);
+      studentClass.addEventListener('change', validateClass);
+      courseSelect.addEventListener('change', validateCourse);
+
+      demoForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const valid = [
+          validateName(),
+          validatePhone(),
+          validateEmail(),
+          validateClass(),
+          validateCourse()
+        ].every(Boolean);
+
+        if (!valid) return;
+
+        const lines = [
+          'PersonalEdge Classes — Demo Class Request',
+          'Name: ' + studentName.value.trim(),
+          'Phone / WhatsApp: ' + phone.value.trim(),
+          'Email: ' + email.value.trim(),
+          'Class / Status: ' + studentClass.value,
+          'Course: ' + courseSelect.value,
+          'Preferred Mode: ' + preferredMode.value
+        ];
+
+        const note = messageField.value.trim();
+        if (note) lines.push('Notes: ' + note);
+
+        lastSummaryText = lines.join('\n');
+
+        confirmationSummary.textContent = '';
+        lines.slice(1).forEach(function (line) {
+          const div = document.createElement('div');
+          div.textContent = line;
+          confirmationSummary.appendChild(div);
+        });
+
+        copyDetailsBtn.textContent = 'Copy Request Details';
+        demoForm.style.display = 'none';
+        confirmationPanel.classList.add('is-visible');
+      });
+
+      copyDetailsBtn.addEventListener('click', function () {
+        if (!lastSummaryText) return;
+
+        function markCopied() {
+          copyDetailsBtn.textContent = 'Copied to Clipboard!';
+          setTimeout(function () {
+            copyDetailsBtn.textContent = 'Copy Request Details';
+          }, 2200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummaryText).then(markCopied).catch(function () {
+            const ta = document.createElement('textarea');
+            ta.value = lastSummaryText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            markCopied();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = lastSummaryText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          markCopied();
+        }
+      });
+
+      resetFormBtn.addEventListener('click', function () {
+        demoForm.reset();
+        [studentName, phone, email, studentClass, courseSelect].forEach(function (el) {
+          el.classList.remove('has-error');
+        });
+        document.querySelectorAll('.field-error').forEach(function (err) {
+          err.classList.remove('is-visible');
+        });
+        confirmationPanel.classList.remove('is-visible');
+        demoForm.style.display = 'block';
+        studentName.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
